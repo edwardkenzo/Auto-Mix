@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#222222"/>
+    <title>Калькулятор пропорций краски</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+        .container { max-width: 400px; margin: auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { font-size: 20px; text-align: center; color: #333; }
+        input, button { width: 100%; padding: 10px; margin: 5px 0; font-size: 16px; }
+        button { background-color: #222; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #444; }
+        .result { margin-top: 10px; padding: 10px; background: #eee; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Калькулятор краски</h1>
+        <input type="number" id="total_ml" placeholder="Введите общий объем (мл)">
+        <button onclick="calculate()">Рассчитать</button>
+        <div class="result" id="result"></div>
+    </div>
+<script>
+function calculate() {
+    let total = parseFloat(document.getElementById('total_ml').value);
+    if (isNaN(total) || total <= 0) {
+        document.getElementById('result').innerText = "Введите корректный объем!";
+        return;
+    }
+    let base = total * 0.6;
+    let hardener = total * 0.3;
+    let thinner = total * 0.1;
+    document.getElementById('result').innerHTML = 
+        `База: ${base.toFixed(1)} мл<br>` +
+        `Отвердитель: ${hardener.toFixed(1)} мл<br>` +
+        `Разбавитель: ${thinner.toFixed(1)} мл`;
+}
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js');
+    });
+}
+</script>
+</body>
+</html>
